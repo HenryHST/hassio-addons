@@ -1,5 +1,5 @@
 # Build stage: install webapp with npm (not present in runtime image)
-FROM alpine:3.24 AS build
+FROM alpine:3.25 AS build
 
 ARG NETBOOTXYZ_VERSION="0.7.6"
 
@@ -26,7 +26,7 @@ RUN \
     && rm -rf /tmp/* /root/.npm
 
 # Runtime stage
-FROM alpine:3.24
+FROM alpine:3.25
 
 ARG BUILD_DATE
 ARG BUILD_VERSION
