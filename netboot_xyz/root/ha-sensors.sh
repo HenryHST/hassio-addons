@@ -71,7 +71,7 @@ while true; do
 
   tftp_state="off"
   tftpd_status=$(supervisorctl -c /etc/supervisor.conf status in.tftpd 2>/dev/null || true)
-  if echo "${tftpd_status}" | grep -q RUNNING; then
+  if grep -q RUNNING <<<"${tftpd_status}"; then
     tftp_state="on"
   fi
 

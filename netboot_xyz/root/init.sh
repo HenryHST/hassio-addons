@@ -136,7 +136,7 @@ if [[ ! -f /config/menus/remote/menu.ipxe ]] || [[ "${INSTALLED_MENU_VERSION}" !
   done
   # layer and cleanup
   echo -n "${MENU_VERSION}" > /config/menuversion.txt
-  cp -r /config/menus/remote/* /config/menus
+  cp -a /config/menus/remote/. /config/menus/
   rm -f /tmp/menus.tar.gz
   stamp_last_download
 fi
@@ -185,7 +185,7 @@ if [[ "${ENABLE_SECURE_BOOT}" == "true" ]] && [[ ! -d /config/menus/remote/secur
       fi
       shopt -s nullglob
       for sbdir in /config/menus/remote/secureboot-*/; do
-        cp -r "$sbdir" /config/menus/
+        cp -a "$sbdir" /config/menus/
       done
       shopt -u nullglob
       echo "[netbootxyz-init] Secure Boot files layered under /config/menus/secureboot-*"

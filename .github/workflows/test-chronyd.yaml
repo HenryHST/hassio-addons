@@ -82,8 +82,7 @@ jobs:
           PY
 
           fail() {
-            local reason="${1:-unknown}"
-            echo "[chrony-smoke-debug] FAIL reason=${reason}"
+            echo "Smoke test failed: ${1:-unknown}"
             echo "::group::Mock supervisor logs"
             docker logs "${sup_cid}" 2>&1 || true
             echo "::endgroup::"
@@ -99,12 +98,7 @@ jobs:
             local needle="$2"
             local file="/tmp/chronyd-smoke-${id}.log"
             docker logs "${id}" > "${file}" 2>&1 || true
-            if grep -q -- "${needle}" "${file}"; then
-              echo "[chrony-smoke-debug] H1 found needle='${needle}' in ${file}"
-              return 0
-            fi
-            echo "[chrony-smoke-debug] H1 missing needle='${needle}' in ${file}"
-            return 1
+            grep -q -- "${needle}" "${file}"
           }
 
           cleanup() {
@@ -127,7 +121,6 @@ jobs:
             -v "${data_dir}:/data:ro" \
             python:3-alpine \
             python /data/mock-supervisor.py)
-          echo "[chrony-smoke-debug] mock supervisor cid=${sup_cid}"
 
           for _ in $(seq 1 15); do
             if logs_contain "${sup_cid}" "listening on"; then
@@ -137,19 +130,6 @@ jobs:
           done
           logs_contain "${sup_cid}" "listening on" || fail "mock-supervisor-not-listening"
 
-          # #region agent log
-          # H6: bashio unwraps .data from Supervisor envelope — verify mock contract before add-on start
-          mock_body=$(docker run --rm --network "${network}" python:3-alpine \
-            python -c 'import urllib.request; print(urllib.request.urlopen("http://supervisor/addons/self/options/config").read().decode())' \
-            || true)
-          echo "[chrony-smoke-debug] H6 mock_body=${mock_body}"
-          mock_pool=$(printf '%s' "${mock_body}" | jq -r '.data.ntp_pool // empty' 2>/dev/null || true)
-          mock_result=$(printf '%s' "${mock_body}" | jq -r '.result // empty' 2>/dev/null || true)
-          echo "[chrony-smoke-debug] H6 mock_result=${mock_result} mock_pool=${mock_pool}"
-          [[ "${mock_result}" == "ok" && "${mock_pool}" == "pool.ntp.org" ]] \
-            || fail "mock-supervisor-envelope"
-          # #endregion
-
           cid=$(docker run -d --name chronyd-smoke \
             --network "${network}" \
             -e SUPERVISOR_API=http://supervisor \
@@ -158,7 +138,6 @@ jobs:
             -p 10123:123/udp \
             -p 19123:9123/tcp \
             chronyd:test) || fail "chronyd-docker-run"
-          echo "[chrony-smoke-debug] chronyd cid=${cid}"
 
           for _ in $(seq 1 45); do
             if logs_contain "${cid}" "Starting chronyd"; then
@@ -186,10 +165,8 @@ jobs:
           for _ in $(seq 1 30); do
             if curl -sf "http://localhost:19123/metrics" > /tmp/chronyd-metrics.txt \
               && grep -q "chrony_tracking" /tmp/chronyd-metrics.txt; then
-              echo "[chrony-smoke-debug] H2 metrics chrony_tracking present"
               break
             fi
             sleep 1
           done
           grep -q "chrony_tracking" /tmp/chronyd-metrics.txt || fail "prometheus-metrics"
-          echo "[chrony-smoke-debug] smoke OK"

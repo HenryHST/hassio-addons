@@ -42,7 +42,7 @@ else
   npm install --no-audit --no-fund
 fi
 
-if npx playwright install --dry-run chromium 2>/dev/null | grep -q "Download url:.*chromium"; then
+if grep -q "Download url:.*chromium" < <(npx playwright install --dry-run chromium 2>/dev/null); then
   echo "Installing Playwright Chromium…"
   npx playwright install chromium
 else
