@@ -79,6 +79,8 @@ jobs:
           PY
 
           fail() {
+            local reason="${1:-unknown}"
+            echo "[chrony-smoke-debug] FAIL reason=${reason}"
             echo "::group::Mock supervisor logs"
             docker logs "${sup_cid}" 2>&1 || true
             echo "::endgroup::"
@@ -86,6 +88,20 @@ jobs:
             docker logs "${cid}" 2>&1 || true
             echo "::endgroup::"
             exit 1
+          }
+
+          # Avoid `logs | grep -q` under pipefail (SIGPIPE/141 when match is early)
+          logs_contain() {
+            local id="$1"
+            local needle="$2"
+            local file="/tmp/chronyd-smoke-${id}.log"
+            docker logs "${id}" > "${file}" 2>&1 || true
+            if grep -q -- "${needle}" "${file}"; then
+              echo "[chrony-smoke-debug] H1 found needle='${needle}' in ${file}"
+              return 0
+            fi
+            echo "[chrony-smoke-debug] H1 missing needle='${needle}' in ${file}"
+            return 1
           }
 
           cleanup() {
@@ -97,6 +113,7 @@ jobs:
               debian:bookworm-slim \
               chown -R "$(id -u):$(id -g)" /data >/dev/null 2>&1 || true
             rm -rf "${data_dir}"
+            rm -f /tmp/chronyd-smoke-*.log /tmp/chronyd-metrics.txt
           }
           trap cleanup EXIT
 
@@ -107,14 +124,15 @@ jobs:
             -v "${data_dir}:/data:ro" \
             python:3-alpine \
             python /data/mock-supervisor.py)
+          echo "[chrony-smoke-debug] mock supervisor cid=${sup_cid}"
 
           for _ in $(seq 1 15); do
-            if docker logs "${sup_cid}" 2>&1 | grep -q "listening on"; then
+            if logs_contain "${sup_cid}" "listening on"; then
               break
             fi
             sleep 1
           done
-          docker logs "${sup_cid}" 2>&1 | grep -q "listening on" || fail
+          logs_contain "${sup_cid}" "listening on" || fail "mock-supervisor-not-listening"
 
           cid=$(docker run -d --name chronyd-smoke \
             --network "${network}" \
@@ -123,20 +141,21 @@ jobs:
             -v "${data_dir}:/data" \
             -p 10123:123/udp \
             -p 19123:9123/tcp \
-            chronyd:test) || fail
+            chronyd:test) || fail "chronyd-docker-run"
+          echo "[chrony-smoke-debug] chronyd cid=${cid}"
 
           for _ in $(seq 1 45); do
-            if docker logs "${cid}" 2>&1 | grep -q "Starting chronyd"; then
+            if logs_contain "${cid}" "Starting chronyd"; then
               break
             fi
             sleep 1
           done
 
-          docker logs "${cid}" 2>&1 | grep -q "Chrony NTP Add-on" || fail
-          docker logs "${cid}" 2>&1 | grep -q "Adding pool pool.ntp.org" || fail
-          docker logs "${cid}" 2>&1 | grep -q "Adding server 0.pool.ntp.org" || fail
-          docker logs "${cid}" 2>&1 | grep -q "Starting chronyd" || fail
-          docker logs "${cid}" 2>&1 | grep -q "Drift file: /data/chronyd/lib/chrony.drift" || fail
+          logs_contain "${cid}" "Chrony NTP Add-on" || fail "banner"
+          logs_contain "${cid}" "Adding pool pool.ntp.org" || fail "pool"
+          logs_contain "${cid}" "Adding server 0.pool.ntp.org" || fail "server"
+          logs_contain "${cid}" "Starting chronyd" || fail "starting-chronyd"
+          logs_contain "${cid}" "Drift file: /data/chronyd/lib/chrony.drift" || fail "drift-file"
 
           for _ in $(seq 1 30); do
             if nc -zu localhost 10123 2>/dev/null; then
@@ -144,14 +163,17 @@ jobs:
             fi
             sleep 1
           done
-          nc -zu localhost 10123 || fail
+          nc -zu localhost 10123 || fail "ntp-port"
 
-          docker exec "${cid}" chronyc -n tracking || fail
+          docker exec "${cid}" chronyc -n tracking || fail "chronyc-tracking"
 
           for _ in $(seq 1 30); do
-            if curl -sf "http://localhost:19123/metrics" | grep -q "chrony_tracking"; then
+            if curl -sf "http://localhost:19123/metrics" > /tmp/chronyd-metrics.txt \
+              && grep -q "chrony_tracking" /tmp/chronyd-metrics.txt; then
+              echo "[chrony-smoke-debug] H2 metrics chrony_tracking present"
               break
             fi
             sleep 1
           done
-          curl -sf "http://localhost:19123/metrics" | grep -q "chrony_tracking" || fail
+          grep -q "chrony_tracking" /tmp/chronyd-metrics.txt || fail "prometheus-metrics"
+          echo "[chrony-smoke-debug] smoke OK"
