@@ -60,3 +60,14 @@ if bashio::config.has_value "forcessl"; then
         echo "FORCESSL 1" >> /etc/nut/upsmon.conf
     fi
 fi
+
+# Defaults stay off so local USB and existing netclient setups without
+# certificates keep working. Remote mode should still be called out.
+if bashio::config.equals 'mode' 'netclient'; then
+    certverify=$(bashio::config 'certverify')
+    forcessl=$(bashio::config 'forcessl')
+    if [[ "${certverify}" != "1" || "${forcessl}" != "1" ]]; then
+        bashio::log.warning \
+            "netclient without certverify=1 and forcessl=1: remote UPS traffic is not forced over verified TLS. Enable both only after the remote upsd presents a valid certificate."
+    fi
+fi

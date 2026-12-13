@@ -5,6 +5,13 @@ All notable changes to the Chrony NTP Home Assistant Add-on will be documented i
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.1] - 2026-12-13
+
+### Changed
+
+- bashio 0.20.0, s6-overlay 3.2.3.2, chrony_exporter 0.16.0
+- Prometheus collectors stay tracking, sources, sourcestats, and serverstats
+
 ## [2.2.0] - 2026-06-28
 
 ### Added

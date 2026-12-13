@@ -1,6 +1,6 @@
 # Home Assistant Add-on: Chrony NTP
 
-**Add-on Version**: 2.2.0
+**Add-on Version**: 2.2.1
 
 ## About
 

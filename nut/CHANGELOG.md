@@ -5,6 +5,13 @@ All notable changes to this Home Assistant Add-on will be documented in this fil
 **Note**: The add-on version (e.g., 1.0.0) is independent of the NUT core version (currently 2.8.1-5). 
 The add-on version tracks changes to the Home Assistant integration, configuration, and wrapper functionality.
 
+## [1.2.1] - 2026-12-13
+
+### Changed
+
+- bashio 0.20.0 and s6-overlay 3.2.3.2
+- netclient logs a warning when `certverify` or `forcessl` is still `0` (defaults unchanged)
+
 ## [1.2.0] - 2026-06-23
 
 ### Added

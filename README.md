@@ -190,7 +190,7 @@ Thank you for being involved! :heart:
 
 MIT License
 
-Copyright (c) 2025 henryhst
+Copyright (c) 2026 henryhst
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -223,19 +223,19 @@ SOFTWARE.
 [forum]: https://community.home-assistant.io
 [issue]: https://github.com/henryhst/hassio-addons/issues
 [license-shield]: https://img.shields.io/github/license/henryhst/hassio-addons.svg
-[maintenance-shield]: https://img.shields.io/maintenance/yes/2025.svg
+[maintenance-shield]: https://img.shields.io/maintenance/yes/2026.svg
 [netboot-aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 [netboot-amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
 [netboot-version-shield]: https://img.shields.io/badge/version-v1.3.0-blue.svg
 [bls-aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 [bls-amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
-[bls-version-shield]: https://img.shields.io/badge/version-v1.8.7-blue.svg
+[bls-version-shield]: https://img.shields.io/badge/version-v1.8.8-blue.svg
 [corosyncd-aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 [corosyncd-amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
 [corosyncd-version-shield]: https://img.shields.io/badge/version-v1.0.6-blue.svg
 [nut-aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 [nut-amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
-[nut-version-shield]: https://img.shields.io/badge/version-v1.2.0-blue.svg
+[nut-version-shield]: https://img.shields.io/badge/version-v1.2.1-blue.svg
 [chronyd-aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 [chronyd-amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
-[chronyd-version-shield]: https://img.shields.io/badge/version-v2.2.0-blue.svg
+[chronyd-version-shield]: https://img.shields.io/badge/version-v2.2.1-blue.svg

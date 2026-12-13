@@ -14,10 +14,11 @@ We will respond within 48 hours and work with you to understand and address the 
 
 | Addon | Version | Supported |
 |-------|---------|-----------|
-| netboot.xyz | 1.0.x | ✅ Yes |
-| Network UPS Tools | 1.0.x | ✅ Yes |
-| Corosync QNetd | 1.0.x | ✅ Yes |
-| BLS Nährwertdatenbank | 1.7.x | ✅ Yes |
+| netboot.xyz | 1.3.x | Yes |
+| Network UPS Tools | 1.2.x | Yes |
+| Chrony NTP | 2.2.x | Yes |
+| Corosync QNetd | 1.0.x | Yes |
+| BLS Nährwertdatenbank | 1.8.x | Yes |
 
 ## Security Measures
 

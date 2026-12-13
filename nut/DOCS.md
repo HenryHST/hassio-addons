@@ -1,6 +1,6 @@
 # Home Assistant Add-on: Network UPS Tools
 
-**Add-on Version**: 1.2.0  
+**Add-on Version**: 1.2.1  
 **NUT Core Version**: 2.8.1-5 (Debian trixie package; see `/etc/nut-version` in the container)
 
 > **Note**: The add-on version is independent of the NUT core version. The add-on version tracks 
@@ -268,9 +268,11 @@ This ensures that all communication is encrypted, preventing session sniffing.
 **Note**: This will make upsmon drop connections if the remote upsd doesn't
 support SSL. Only enable this if all your upsd servers have SSL configured.
 
-**Security Recommendation**: For maximum security, enable both `certverify` and
-`forcessl` together, but ensure all upsd servers are properly configured with
-SSL certificates first.
+**Security Recommendation**: For `mode: netclient`, set both `certverify` and
+`forcessl` to `1` after the remote upsd presents a valid certificate. Defaults
+stay `0` so local USB servers and existing netclient setups without
+certificates keep working. In netclient mode the add-on logs a warning when
+either option is still `0`.
 
 Example configuration with SSL enabled:
 

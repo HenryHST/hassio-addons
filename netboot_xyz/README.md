@@ -22,7 +22,7 @@ This add-on is ideal for:
 - **Host network**: Reliable PXE with DHCP `next-server` on the HA host IP
 - **HA sensors**: Menu version, last download, TFTP status entities
 - **UEFI Secure Boot**: Signed shim + iPXE under `secureboot-x86_64/` / `secureboot-arm64/`
-- **Multi-Architecture**: Supports x86-64, ARM64, and ARMv6 platforms
+- **Multi-Architecture**: Add-on images for amd64 and aarch64 (boot menus include x86-64 and ARM64)
 - **Ingress Support**: Integrated with Home Assistant UI
 
 ## Installation

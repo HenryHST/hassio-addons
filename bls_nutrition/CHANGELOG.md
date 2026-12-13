@@ -5,6 +5,14 @@ All notable changes to the BLS Nährwertdatenbank Home Assistant Add-on will be 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.8] - 2026-12-13
+
+### Changed
+
+- Runtime pins: fastapi 0.168.0, httpx 0.29.0, pydantic 2.14.4
+- Dev pins: ruff 0.17.7, Playwright 1.66.0 (snapshot capture)
+- Base image stays `python:3.14-slim-trixie`
+
 ## [1.8.7] - 2026-12-13
 
 ### Fixed

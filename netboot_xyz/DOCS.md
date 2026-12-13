@@ -97,6 +97,8 @@ The add-on starts automatically with Home Assistant (`boot: auto`).
 | Web UI (direct) | `http://<HA-host-IP>:3000` |
 | Web UI (Ingress) | Home Assistant sidebar only — **not** for DHCP/PXE boot files |
 
+The web UI uses relative asset URLs, so Home Assistant 2026.12 `X-Forwarded-Prefix` does not need a `SUBFOLDER` override. Do not point DHCP or iPXE at an Ingress URL.
+
 Ingress proxies the management UI. Network boot clients talk to the host IP on TFTP/HTTP ports.
 
 ### Requirements

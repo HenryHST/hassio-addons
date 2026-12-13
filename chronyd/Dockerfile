@@ -24,7 +24,7 @@ RUN \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
-ARG BASHIO_VERSION="0.18.1"
+ARG BASHIO_VERSION="0.20.0"
 RUN \
     curl -L -o /tmp/bashio.tar.gz \
         "https://github.com/hassio-addons/bashio/archive/v${BASHIO_VERSION}.tar.gz" \
@@ -34,7 +34,7 @@ RUN \
     && ln -s /usr/lib/bashio/bashio /usr/bin/bashio \
     && rm -rf /tmp/*
 
-ARG S6_OVERLAY_VERSION="3.2.3.0"
+ARG S6_OVERLAY_VERSION="3.2.3.2"
 RUN \
     ARCH="$(uname -m)" \
     && case "${ARCH}" in \
@@ -62,7 +62,7 @@ RUN \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
-ARG CHRONY_EXPORTER_VERSION="0.13.3"
+ARG CHRONY_EXPORTER_VERSION="0.16.0"
 RUN \
     ARCH="$(uname -m)" \
     && case "${ARCH}" in \

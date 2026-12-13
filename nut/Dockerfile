@@ -33,7 +33,7 @@ RUN \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 # Install bashio (Home Assistant add-on utility)
-ARG BASHIO_VERSION="0.18.1"
+ARG BASHIO_VERSION="0.20.0"
 RUN \
     curl -L -o /tmp/bashio.tar.gz \
         "https://github.com/hassio-addons/bashio/archive/v${BASHIO_VERSION}.tar.gz" \
@@ -44,7 +44,7 @@ RUN \
     && rm -rf /tmp/*
 
 # Install s6-overlay for service management
-ARG S6_OVERLAY_VERSION="3.2.3.0"
+ARG S6_OVERLAY_VERSION="3.2.3.2"
 RUN \
     ARCH="$(uname -m)" \
     && case "${ARCH}" in \
