@@ -46,7 +46,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(
     title="BLS Nährwertdatenbank",
-    version="1.8.6",
+    version="1.8.7",
     lifespan=lifespan,
 )
 
@@ -107,12 +107,24 @@ def health() -> dict[str, Any]:
         }
 
 
+def ingress_base_href(headers: Any) -> str:
+    """Prefix for absolute URLs under Home Assistant Ingress.
+
+    HA 2026.12 sends ``X-Forwarded-Prefix`` (same value as ``X-Ingress-Path``).
+    Older releases only send ``X-Ingress-Path``. Use exactly one so the path
+    is not applied twice. Do not require Core 2026.12 while the fallback stays.
+    """
+    prefix = (headers.get("x-forwarded-prefix") or headers.get("x-ingress-path") or "").strip()
+    if not prefix:
+        return ""
+    return prefix if prefix.endswith("/") else f"{prefix}/"
+
+
 @app.get("/", response_class=HTMLResponse)
 def index(request: Request) -> HTMLResponse:
     html = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
-    ingress_path = request.headers.get("x-ingress-path")
-    if ingress_path:
-        base_href = ingress_path if ingress_path.endswith("/") else f"{ingress_path}/"
+    base_href = ingress_base_href(request.headers)
+    if base_href:
         base_tag = f'<base href="{html_module.escape(base_href, quote=True)}">'
         html = html.replace("<head>", f"<head>{base_tag}", 1)
     return HTMLResponse(html)

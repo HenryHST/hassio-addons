@@ -47,6 +47,8 @@ Bei Fehlern: **Einstellungen** → **System** → **Protokolle** → **Superviso
 Das Add-on stellt über **Ingress** eine mobil-optimierte Web-App bereit — in der Home-Assistant-App
 unter **Add-ons → BLS Nährwertdatenbank → Öffnen** oder im Sidebar-Panel **BLS Nährwert**.
 
+Ab Home Assistant 2026.12 kommt der Ingress-Pfad im Header `X-Forwarded-Prefix`; ältere Versionen senden nur `X-Ingress-Path`. Das Add-on nutzt den neuen Header und fällt sonst auf den alten zurück (kein Mindest-Core in `config.yaml`).
+
 ### Zugriff
 
 - **Sidebar-Panel** „BLS Nährwert“ — für **alle Home-Assistant-Benutzer** sichtbar (nicht nur Admins)
